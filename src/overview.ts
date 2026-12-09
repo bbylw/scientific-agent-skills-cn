@@ -1,79 +1,42 @@
-/** 技能总览页：搜索 + 分类筛选 */
+/** 技能总览页（文档式索引）：搜索过滤 */
 import { setupSharedChrome } from "./mobile";
 
-const grid = document.querySelector<HTMLElement>("[data-grid]");
 const input = document.querySelector<HTMLInputElement>("[data-search-input]");
-const chips = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-chips] .chip"));
 const empty = document.querySelector<HTMLElement>("[data-empty]");
+const rows = Array.from(document.querySelectorAll<HTMLElement>("[data-row]"));
+const groups = Array.from(document.querySelectorAll<HTMLElement>("[data-group]"));
 
-const cards = grid
-  ? Array.from(grid.querySelectorAll<HTMLElement>(".skill-card")).map((el) => ({
-      el,
-      section: el.dataset["section"] ?? "",
-      search: el.dataset["search"] ?? "",
-    }))
-  : [];
-
-let activeSection = "";
-let keyword = "";
-
-function apply(): void {
+function apply(keyword: string): void {
   const kw = keyword.trim().toLowerCase();
+  const parts = kw.split(/\s+/).filter(Boolean);
   let visible = 0;
-  for (const c of cards) {
-    const okSection = !activeSection || c.section === activeSection;
-    const okKeyword =
-      !kw ||
-      c.search.includes(kw) ||
-      // 支持多个关键词同时匹配
-      kw.split(/\s+/).every((part) => c.search.includes(part));
-    const show = okSection && okKeyword;
-    c.el.hidden = !show;
+  for (const row of rows) {
+    const hay = row.dataset["search"] ?? "";
+    const show = parts.every((part) => hay.includes(part));
+    row.hidden = !show;
     if (show) visible += 1;
   }
-  if (empty) empty.hidden = visible > 0;
-  syncUrl();
-}
-
-function syncUrl(): void {
-  const params = new URLSearchParams();
-  if (keyword.trim()) params.set("q", keyword.trim());
-  if (activeSection) params.set("section", activeSection);
-  const qs = params.toString();
-  history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
-}
-
-function setSection(section: string): void {
-  activeSection = section;
-  for (const chip of chips) {
-    chip.setAttribute("aria-pressed", String(chip.dataset["section"] === section));
+  for (const g of groups) {
+    const anyVisible = g.querySelector("[data-row]:not([hidden])");
+    g.hidden = !anyVisible;
   }
-  apply();
+  if (empty) empty.hidden = visible > 0;
+  const qs = kw ? `?q=${encodeURIComponent(keyword.trim())}` : "";
+  history.replaceState(null, "", qs ? qs : location.pathname);
 }
 
 let timer: number | undefined;
 input?.addEventListener("input", () => {
   window.clearTimeout(timer);
-  timer = window.setTimeout(() => {
-    keyword = input.value;
-    apply();
-  }, 90);
+  timer = window.setTimeout(() => apply(input.value), 90);
 });
 
-for (const chip of chips) {
-  chip.addEventListener("click", () => setSection(chip.dataset["section"] ?? ""));
-}
-
-// 从 URL 还原状态
-const params = new URLSearchParams(location.search);
-const q = params.get("q") ?? "";
-const section = params.get("section") ?? "";
+// 从 URL 还原搜索词
+const q = new URLSearchParams(location.search).get("q") ?? "";
 if (q && input) {
   input.value = q;
-  keyword = q;
+  apply(q);
 }
-if (section) setSection(section);
-else setSection("");
 
 setupSharedChrome();
 

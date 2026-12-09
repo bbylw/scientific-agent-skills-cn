@@ -200,23 +200,56 @@ export interface OverviewContext {
 
 export function renderOverviewPage(ctx: OverviewContext): string {
   const { site, entries, sections } = ctx;
-  const chips = [
-    `<button class="chip" type="button" data-section="" aria-pressed="true">全部 ${entries.length}</button>`,
-    ...sections.map(
-      (s) =>
-        `<button class="chip" type="button" data-section="${esc(s.title)}" aria-pressed="false">${esc(sectionShort(s.title))} <span class="chip-n">${s.count}</span></button>`,
-    ),
-  ].join("\n    ");
+  const groupId = (index: number): string => `cat-${index + 1}`;
 
-  const cards = entries
+  const groups = sections.map((s, index) => {
+    const bySubsection = new Map<string, SkillEntry[]>();
+    for (const e of entries) {
+      if (e.section !== s.title) continue;
+      const list = bySubsection.get(e.subsection) ?? [];
+      list.push(e);
+      bySubsection.set(e.subsection, list);
+    }
+    return {
+      title: sectionShort(s.title),
+      id: groupId(index),
+      count: s.count,
+      subsections: [...bySubsection.entries()].map(([title, list]) => ({
+        title: subsectionShort(title),
+        entries: list,
+      })),
+    };
+  });
+
+  const toc = groups
     .map(
-      (
-        e,
-      ) => `<a class="skill-card" href="${BASE}skills/${esc(e.slug)}/" data-slug="${esc(e.slug)}" data-section="${esc(e.section)}" data-search="${esc((e.name + " " + e.slug + " " + e.description + " " + e.section + " " + e.subsection).toLowerCase())}">
-  <h3>${esc(e.name)}</h3>
-  <div class="meta-line"><span class="tag">${esc(subsectionShort(e.subsection))}</span><span class="slug">${esc(e.slug)}</span></div>
-  <p>${esc(e.description)}</p>
-</a>`,
+      (g) => `<li><a href="#${g.id}">${esc(g.title)}</a><span class="toc-n">${g.count}</span></li>`,
+    )
+    .join("\n        ");
+
+  const tables = groups
+    .map(
+      (g) => `<section class="index-group" id="${g.id}" data-group>
+  <h2>${esc(g.title)}</h2>
+${g.subsections
+  .map(
+    (sub) => `  <h3>${esc(sub.title)}</h3>
+  <div class="table-wrap">
+    <table class="index-table">
+      <thead><tr><th>技能</th><th>说明</th></tr></thead>
+      <tbody>
+${sub.entries
+  .map(
+    (e) =>
+      `        <tr data-row data-search="${esc((e.name + " " + e.slug + " " + e.description + " " + g.title + " " + sub.title).toLowerCase())}"><td><a href="${BASE}skills/${esc(e.slug)}/">${esc(e.name)}</a></td><td>${esc(e.description)}</td></tr>`,
+  )
+  .join("\n")}
+      </tbody>
+    </table>
+  </div>`,
+  )
+  .join("\n")}
+</section>`,
     )
     .join("\n");
 
@@ -240,25 +273,35 @@ export function renderOverviewPage(ctx: OverviewContext): string {
 <div class="noise"></div>
 ${siteHeader({ active: "skills", total: site.total })}
 <main class="doc-main">
-  <div class="overview-head">
-    <nav class="crumb"><a href="${BASE}">首页</a><span class="sep">/</span><span style="color:#c9c9d4">全部技能</span></nav>
-    <h1 class="doc-title" style="margin-bottom:10px">全部 ${entries.length} 个科学技能</h1>
-    <p class="doc-summary">覆盖 ${sections.length} 个科学领域分类。按名称、标识或用途搜索，或按分类筛选。</p>
-  </div>
-  <div class="filter-bar">
-    <div class="filter-inner">
-      <div class="search-box">
+  <div class="doc-wrap">
+    <aside class="toc">
+      <details class="toc-details">
+        <summary class="toc-summary">本页目录 <span class="toc-count">${groups.length} 个分类</span></summary>
+        <div class="toc-title">本页目录</div>
+        <ol>
+        ${toc}
+        </ol>
+      </details>
+    </aside>
+    <article>
+      <nav class="crumb"><a href="${BASE}">首页</a><span class="sep">/</span><span style="color:#c9c9d4">全部技能</span></nav>
+      <header class="doc-head">
+        <span class="doc-kicker">技能索引</span>
+        <h1 class="doc-title">全部 ${entries.length} 个科学技能</h1>
+        <p class="doc-summary">覆盖 ${sections.length} 个科学领域分类。按名称、标识或用途搜索；也可先看左侧目录，跳到某一领域。</p>
+      </header>
+      <div class="index-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input type="search" placeholder="搜索技能名称、关键词…" aria-label="搜索技能" data-search-input>
       </div>
-      <div class="chips" data-chips>
-    ${chips}
+      <p class="index-empty" data-empty hidden>没有匹配的技能，试试其他关键词。</p>
+${tables}
+      <div class="doc-end-mark">— 全文完 —</div>
+      <div class="doc-foot">
+        <span>来源：K-Dense Inc. · MIT 许可</span>
+        <a href="https://github.com/K-Dense-AI/scientific-agent-skills" target="_blank" rel="noopener">上游仓库</a>
       </div>
-    </div>
-  </div>
-  <div class="skill-grid" data-grid>
-${cards}
-    <div class="empty-state" data-empty hidden>没有匹配的技能，试试其他关键词。</div>
+    </article>
   </div>
 </main>
 </body>

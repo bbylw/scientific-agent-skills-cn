@@ -866,6 +866,106 @@ details.ref-group .ref-body {
   font-size: 14px;
 }
 
+/* ---------- 全部技能页：文档式索引 ---------- */
+.toc-n {
+  float: right;
+  color: #9a9aa7;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.index-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 560px;
+  margin: 4px 0 8px;
+  padding: 10px 14px;
+  border: 1px solid #2a2a33;
+  border-radius: 12px;
+  background: #17171d;
+  color: #9a9aa7;
+}
+.index-search:focus-within {
+  border-color: #5b5bd6;
+}
+.index-search svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.index-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #ececf1;
+  font: inherit;
+  font-size: 15px;
+}
+.index-empty {
+  color: #9a9aa7;
+  margin: 12px 0 0;
+}
+.index-group > h2 {
+  font-size: 1.6rem;
+  font-weight: 650;
+  margin: 2.4em 0 0.9em;
+  padding-top: 1.2em;
+  border-top: 1px solid #23232b;
+  scroll-margin-top: 88px;
+}
+.index-group > h3 {
+  font-size: 1.28rem;
+  font-weight: 600;
+  margin: 1.9em 0 0.7em;
+  scroll-margin-top: 88px;
+}
+.index-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.index-table th,
+.index-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #23232b;
+  text-align: left;
+  vertical-align: top;
+}
+.index-table thead th {
+  color: #9a9aa7;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.index-table tbody tr:hover {
+  background: #17171d;
+}
+.index-table td:first-child {
+  width: 190px;
+  white-space: nowrap;
+}
+.index-table td a {
+  color: #ececf1;
+  font-weight: 600;
+  text-decoration: none;
+}
+.index-table td a:hover {
+  color: #8e9bff;
+  text-decoration: underline;
+}
+.index-table td:last-child {
+  color: #c9c9d4;
+}
+@media (max-width: 760px) {
+  .index-table td:first-child {
+    width: auto;
+    white-space: normal;
+  }
+}
+
 /* ---------- 页脚导航 ---------- */
 .pager {
   display: grid;
