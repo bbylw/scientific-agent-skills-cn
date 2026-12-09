@@ -4,7 +4,7 @@ Worked, interdisciplinary examples showing how the skills in this repository com
 end-to-end research workflows. Every skill in `skills/` appears in at least one example, and
 every skill named in an example exists in the directory.
 
-**Coverage reviewed:** 2026-09-29 against all 167 current skills. The
+**Coverage reviewed:** against all 177 current skills (see appendix for skills without a worked example). The
 [skill catalog](skills.md) links to each source workflow. These are illustrative
 research prompts, not records of completed studies or validated analysis results.
 
@@ -6776,3 +6776,10 @@ Zenodo, Figshare, BioStudies, ROR)
 - ARAX queries and caller metadata may be publicly visible even when storage is declined, so nothing patient-specific, confidential, or proprietary belongs in one; response order is not a rank, a zero means "not returned under these constraints" rather than absence of a relationship, and a returned path is a candidate for independent verification rather than a mechanism
 
 These examples showcase the power of combining the skills in this repository to tackle complex, real-world scientific challenges across multiple domains.
+
+## Appendix: skills without a worked example
+
+The following skills are covered by the skill catalog and their own documentation, but do not yet
+appear in a worked example above: `13c-metabolic-flux`, `cantera`, `cellprofiler`, `flowkit`,
+`mageck`, `marine-carbonate-chemistry`, `nmrglue`, `nwb-conversion`, `primer-design`, `pybamm`,
+`pycalphad`, `qiime2-amplicon`, `relion`, `tellurium`.

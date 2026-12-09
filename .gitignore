@@ -35,4 +35,8 @@ skills/*/index.html
 docs/examples/index.html
 docs/security/index.html
 docs/sponsors/index.html
-public/refs/
+public/refs/docs/translation-progress.json
+i18n-batches/
+public/sitemap.xml
+public/robots.txt
+public/404.html

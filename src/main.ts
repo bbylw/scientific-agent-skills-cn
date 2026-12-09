@@ -40,8 +40,11 @@ function setupSmoothScroll(): void {
 function setupNavShadow(): void {
   const nav = document.querySelector<HTMLElement>("nav");
   if (!nav) return;
+  // 用 CSS 中已定义的 .scrolled 类切换阴影；不要在 JS 里写 Tailwind 任意值类名，
+  // 那类类名只会在 HTML 中出现时被生成，JS 字符串里的写法不会进 CSS。
+  nav.classList.add("site-nav");
   const onScroll = (): void => {
-    nav.classList.toggle("shadow-[0_8px_40px_rgba(0,0,0,0.5)]", window.scrollY > 20);
+    nav.classList.toggle("scrolled", window.scrollY > 20);
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });

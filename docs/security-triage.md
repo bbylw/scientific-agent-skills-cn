@@ -54,7 +54,7 @@ uv run --frozen --with cisco-ai-skill-scanner==2.1.0 python scan_skills.py
 uv run --frozen --with cisco-ai-skill-scanner==2.1.0 python scan_skills.py --full
 ```
 
-The [weekly workflow](../.github/workflows/security-scan.yml) runs Mondays at
+The [weekly workflow](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/.github/workflows/security-scan.yml) runs Mondays at
 09:00 UTC and supports manual dispatch. The wrapper invalidates its cache on a
 scanner/model change or after 30 days without a full scan. Review `skills_skipped`
 and `analyzers_failed` as well as severity totals after every run.

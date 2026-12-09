@@ -1,7 +1,7 @@
 import type { SkillEntry } from "./catalog";
 import { sectionShort, subsectionShort } from "./catalog";
 import type { Heading, RenderResult } from "./markdown";
-import { BASE } from "./site";
+import { BASE, pageUrl } from "./site";
 
 const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -120,9 +120,12 @@ export function renderSkillPage(ctx: SkillPageContext): string {
 <title>${esc(entry.name)} · 科学智能体技能</title>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="科学智能体技能">
 <meta property="og:title" content="${esc(entry.name)}">
 <meta property="og:description" content="${esc(desc)}">
-${hasImage ? `<meta property="og:image" content="/images/${esc(entry.slug)}.webp">` : ""}
+${hasImage ? `<meta property="og:image" content="${pageUrl(`images/${entry.slug}.webp`)}">` : ""}
+<link rel="canonical" href="${pageUrl(`skills/${entry.slug}/`)}">
+<link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/src/styles/app.css">
 <script type="module" src="/src/doc.ts"></script>
 </head>
@@ -150,7 +153,7 @@ ${siteHeader({ active: "skills", total: site.total })}
       </header>
       ${
         hasImage
-          ? `<figure class="doc-hero"><img src="${BASE}images/${esc(entry.slug)}.webp" alt="${esc(entry.name)} 工作流示意" loading="lazy" decoding="async"></figure>`
+          ? `<figure class="doc-hero"><img src="${BASE}images/${esc(entry.slug)}.webp" srcset="${BASE}images/${esc(entry.slug)}-800.webp 800w, ${BASE}images/${esc(entry.slug)}.webp 1536w" sizes="(max-width: 760px) 100vw, 760px" width="1536" height="864" alt="${esc(entry.name)} 工作流示意" loading="lazy" decoding="async"></figure>`
           : ""
       }
       ${
@@ -213,7 +216,12 @@ export function renderOverviewPage(ctx: OverviewContext): string {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>全部 ${entries.length} 个技能 · 科学智能体技能</title>
-<meta name="description" content="按科学领域浏览 ${entries.length} 个开箱即用的 Agent Skills，可直接用于 Claude Code、Cursor、Codex 等智能体。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="科学智能体技能">
+<meta property="og:title" content="全部 ${entries.length} 个技能 · 科学智能体技能">
+<meta property="og:description" content="${esc(`按科学领域浏览 ${entries.length} 个开箱即用的 Agent Skills，可直接用于 Claude Code、Cursor、Codex 等智能体。`)}">
+<link rel="canonical" href="${pageUrl("skills/")}">
+<link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/src/styles/app.css">
 <script type="module" src="/src/overview.ts"></script>
 </head>

@@ -1,3 +1,9 @@
+> **中文版说明（与上游的差异）：** 本仓库是上游的汉化 fork，未同步上游的
+> `tests/` 逐技能测试树、`scan_pr_skills.py`、`scripts/generate_skill_image.py`。
+> 下文提及这些文件/命令时，以本仓库现行等价物为准：
+> 结构校验运行 `uv run python scripts/validate_repo.py`（见 `.github/workflows/validate.yml`）；
+> 站点校验运行 `pnpm verify`。其余技能编写约定与上游一致。
+
 # Contributing Skills
 
 Thanks for helping improve Scientific Agent Skills. This guide explains how to add or update a skill in this repository while following the open [Agent Skills specification](https://agentskills.io/specification).

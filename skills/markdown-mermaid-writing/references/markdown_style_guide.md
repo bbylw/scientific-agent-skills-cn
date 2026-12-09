@@ -233,7 +233,7 @@ See [Mermaid documentation][mermaid-docs] for the full syntax.
 ### Placement and syntax
 
 ```markdown
-![Descriptive alt text for screen readers](images/architecture_overview.png)
+![Descriptive alt text for screen readers](architecture_overview.png)  <!-- 示例路径：图片需与本文档同目录或替换为你的图片库路径 -->
 _Figure 1: System architecture showing the three-tier deployment model_
 ```
 

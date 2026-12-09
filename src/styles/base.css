@@ -220,3 +220,8 @@ input:focus-visible {
   height: 17px;
   display: block;
 }
+
+/* ---------- 首页导航滚动阴影 ---------- */
+.site-nav.scrolled {
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}

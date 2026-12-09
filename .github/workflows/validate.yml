@@ -1,0 +1,71 @@
+name: Validate skills and site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  skills:
+    name: Validate skills (spec + structure)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Validate every skill against the Agent Skills spec
+        run: |
+          uv sync
+          fails=0
+          for d in skills/*/; do
+            if ! uv run skills-ref validate "$d" >/dev/null 2>&1; then
+              echo "::error::skills-ref validate failed: $d"
+              uv run skills-ref validate "$d" || true
+              fails=$((fails+1))
+            fi
+          done
+          echo "spec validation failures: $fails"
+          test "$fails" -eq 0
+
+      - name: Structure checks (catalog, syntax, images, manifests)
+        run: uv run python scripts/validate_repo.py
+
+  site:
+    name: Verify and build site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint, format and typecheck
+        run: pnpm verify
+
+      - name: Build
+        run: pnpm build
+        env:
+          BASE_PATH: /scientific-agent-skills-cn/

@@ -2,7 +2,7 @@
 >
 > - 技术栈：Vite+ 1.10.0（内置 Vite 8 / Rolldown）+ Tailwind CSS 4 + TypeScript 7 + pnpm 12
 > - 本地开发：`pnpm install` → `pnpm dev`；生产构建：`pnpm build` → `pnpm preview`
-> - 质量检查：`pnpm check`（格式 / lint / 类型）；汉化覆盖率：`pnpm i18n:status`
+> - 质量检查：`pnpm verify`（格式 / lint / 类型）；结构校验：`uv run python scripts/validate_repo.py`；汉化覆盖率：`pnpm i18n:status`
 > - 汉化规范、术语表与进度：[docs/TRANSLATION.md](docs/TRANSLATION.md)
 
 # Scientific Agent Skills（科学智能体技能）
