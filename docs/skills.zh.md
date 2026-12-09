@@ -80,7 +80,7 @@
 - **[Zarr](../skills/zarr-python/SKILL.md)** - 使用 Zarr-Python 3 存储与查询分块 N 维科学数组，包括编解码器、分片、S3/GCS 存储以及 NumPy/Dask/Xarray 集成。适用于数组布局、有界 I/O、格式迁移或科学元数据保留。
 
 ### 数据管理与基础设施
-- **[DataLad](../skills/datalad/SKILL.md)** - 使用 DataLad 与 git-annex 检索、版本化并发布科学数据集，并通过 datalad run、rerun 与 containers-run 捕获计算溯源。适用于以下情形：从 OpenNeuro、DANDI、datasets.datalad.org 或任何 DataLad 数据集克隆或获取数据；数据集中的文件读取为失效的符号链接或小型指针而非真实数据；分析需要机器可读的记录以说明每个输出如何产生、从而可以被重新执行；或将数据集发布到同级副本，例如 GitHub 仓库加存储远端。也用于在 DataLad 与普通 Git 之间为承载数据的仓库做选择。
+- **[DataLad](../skills/datalad/SKILL.md)** - 使用 DataLad 与 git-annex 检索、版本化并发布科学数据集，并通过 datalad run、rerun 与 containers-run 捕获计算溯源。适用于以下情形：从 OpenNeuro、DANDI、datasets.datalad.org 或任何 DataLad 数据集克隆或获取数据；数据集中的文件读取为失效的符号链接或小型指针而非真实数据；分析需要机器可读的记录以说明每个输出如何产生、从而可以被重新执行；或将数据集发布到同级副本，例如 GitHub 加存储远端。也用于在 DataLad 与普通 Git 之间为承载数据的仓库做选择。
 - **[LaminDB](../skills/lamindb/SKILL.md)** - 使用 LaminDB 管理生物学数据集与模型，包括制品注册、谱系追踪、模式校验、Bionty 本体注释、查询/搜索、集合、分支、存储与工作流集成。适用于可复现的生物学数据整理或 LaminDB lakehouse。
 - **[Modal](../skills/modal/SKILL.md)** - Modal 是一个按需运行 Python（包括按需 GPU）的无服务器云平台。适用于部署或提供 AI/ML 模型服务、运行 GPU 加速负载（训练、微调、推理）、提供 Web 端点、调度批处理作业，或使用 Modal SDK 将 Python 代码扩展到云容器。
 - **[Optimize for GPU](../skills/optimize-for-gpu/SKILL.md)** - 在 NVIDIA 硬件上为科学 Python 提供 GPU 加速，并验证结果正确且更快。适用于 CUDA/GPU 优化；受 CPU 限制的 NumPy、SciPy、pandas、scikit-learn、NetworkX、scikit-image、向量检索、图像处理、图、仿真或文件 I/O 负载；CuPy、cuDF、cuML、cuGraph、cuVS、cuCIM、KvikIO、Warp、Newton、Numba-CUDA 或 RAFT 相关问题；以及性能分析、内存传输、内核或多 GPU 瓶颈。也适用于大规模数据并行 Python 代码运行缓慢、GPU 加速是可行选项的情形，即使用户未提及 CUDA。

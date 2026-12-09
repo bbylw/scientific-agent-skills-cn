@@ -194,7 +194,7 @@ predictions = model.predict(X_test)
 
 - **Datamol 文档**：https://docs.datamol.io/
 - **RDKit 文档**：https://www.rdkit.org/docs/
-- **GitHub 仓库**：https://github.com/datamol-io/datamol
+- **GitHub**：https://github.com/datamol-io/datamol
 
 ## 引用 Scientific Agent Skills
 

@@ -38,7 +38,7 @@ metadata:
 }
 ```
 
-已发布的 `bgpt-mcp` 1.1.0 npm 包是围绕 `mcp-remote` 的轻量 SSE 封装，而非本地论文数据库。其随附 README 早于当前的工具契约与定价。优先使用上述原生连接或可配置的桥接。核对时 BGPT 所链接的 GitHub 仓库不可用；请使用[当前提供方文档](https://bgpt.pro/mcp/)与实时工具 schema。
+已发布的 `bgpt-mcp` 1.1.0 npm 包是围绕 `mcp-remote` 的轻量 SSE 封装，而非本地论文数据库。其随附 README 早于当前的工具契约与定价。优先使用上述原生连接或可配置的桥接。核对时 BGPT 所链接的 GitHub 不可用；请使用[当前提供方文档](https://bgpt.pro/mcp/)与实时工具 schema。
 
 免费访问无需密钥。付费使用时，在宿主的远程服务器头中配置 `Authorization: Bearer <key>`，并使用其凭证存储。对于桥接，[`mcp-remote` 支持 `--header-file`](https://github.com/punkpeye/mcp-remote#custom-headers)配合本地凭证文件。不要在 MCP 工具调用中放入 `api_key`：当前工具均未声明该参数。请通过连接进行认证。
 

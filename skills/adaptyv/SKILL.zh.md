@@ -2,7 +2,7 @@
 name: adaptyv
 description: 使用 Adaptyv Bio Foundry API 与 Python SDK 设计蛋白质表征实验、估算成本、提交序列、监测实验室进度并检索结果。适用于 Adaptyv Foundry、其靶标目录、结合筛选与亲和力检测、热稳定性、表达、荧光、表位分箱与酶活性工作流，包括使用 adaptyv 或 FoundryClient 的代码。
 license: MIT
-compatibility: 需要网络访问、Adaptyv Foundry 账户与 bearer token。Python 示例需要 Python 3.11+ 以及从官方 GitHub 仓库安装的 adaptyv-sdk；直接 REST 示例使用 httpx。
+compatibility: 需要网络访问、Adaptyv Foundry 账户与 bearer token。Python 示例需要 Python 3.11+ 以及从官方 GitHub 安装的 adaptyv-sdk；直接 REST 示例使用 httpx。
 metadata:
   version: "1.5"
   skill-author: K-Dense Inc.

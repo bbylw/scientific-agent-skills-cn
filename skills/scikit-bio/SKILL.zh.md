@@ -464,7 +464,7 @@ uv pip install scikit-bio==0.7.4
 ## 附加资源
 
 - 官方文档：https://scikit.bio/docs/latest/
-- GitHub 仓库：https://github.com/scikit-bio/scikit-bio
+- GitHub：https://github.com/scikit-bio/scikit-bio
 - 变更日志：https://github.com/scikit-bio/scikit-bio/blob/main/CHANGELOG.md
 - 参考论文：“scikit-bio: a fundamental Python library for biological omic data analysis,” *Nature Methods* (2025), https://www.nature.com/articles/s41592-025-02981-z
 - 论坛支持：https://forum.qiime2.org（scikit-bio 是 QIIME 2 生态的一部分）

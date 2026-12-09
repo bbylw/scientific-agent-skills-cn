@@ -1,6 +1,6 @@
 ---
 name: datalad
-description: 使用 DataLad 与 git-annex 检索、版本化与发布科学数据集，并通过 datalad run、rerun 与 containers-run 捕获计算溯源。适用于从 OpenNeuro、DANDI、datasets.datalad.org 或任意 DataLad 数据集克隆或获取数据时；当数据集中的文件读作损坏符号链接或小指针而非真实数据时；当分析需要机器可读记录以说明每个输出如何生成、以便重新执行时；或将数据集发布到同级（如 GitHub 仓库加一个存储远程）时。也用于在 DataLad 与普通 Git 之间为携带数据的仓库做选择。
+description: 使用 DataLad 与 git-annex 检索、版本化与发布科学数据集，并通过 datalad run、rerun 与 containers-run 捕获计算溯源。适用于从 OpenNeuro、DANDI、datasets.datalad.org 或任意 DataLad 数据集克隆或获取数据时；当数据集中的文件读作损坏符号链接或小指针而非真实数据时；当分析需要机器可读记录以说明每个输出如何生成、以便重新执行时；或将数据集发布到同级（如 GitHub 加一个存储远程）时。也用于在 DataLad 与普通 Git 之间为携带数据的仓库做选择。
 compatibility: 需要 Python 3.10+、DataLad 1.6.5、Git 与 git-annex 10.x。已在 macOS ARM64 上使用 git-annex 10.20260901 与 datalad-container 1.2.6 测试。容器额外需要 Singularity、Apptainer 或 Docker。远程数据访问需要网络访问，并可能需要提供商凭据。本地文件系统工作流可离线运行。
 license: MIT
 allowed-tools: Read Write Edit Bash

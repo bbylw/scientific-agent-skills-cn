@@ -441,7 +441,7 @@ adata.obs['new_col'] = external_data.set_index('cell_id').loc[adata.obs_names, '
 - **官方文档**：https://anndata.readthedocs.io/
 - **Scanpy 教程**：https://scanpy.readthedocs.io/
 - **Scverse 生态系统**：https://scverse.org/
-- **GitHub 仓库**：https://github.com/scverse/anndata
+- **GitHub**：https://github.com/scverse/anndata
 
 ## 引用 Scientific Agent Skills
 

@@ -466,7 +466,7 @@ UMAP 是随机的；未设种子的运行可能差异很大。比较邻域或簇
 - [UMAP 用户指南](https://umap-learn.readthedocs.io/en/latest/)
 - [0.5.12 发行说明](https://github.com/lmcinnes/umap/releases/tag/release-0.5.12)
 - [PyPI 包](https://pypi.org/project/umap-learn/)（当前稳定版：0.5.12）
-- [GitHub 仓库](https://github.com/lmcinnes/umap)
+- [GitHub](https://github.com/lmcinnes/umap)
 
 ### references/
 

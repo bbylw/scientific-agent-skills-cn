@@ -34,7 +34,7 @@ Gtars 为基因组区间与参考序列工作提供原生 Rust 实现、Python �
   源码分发包/运行时、已发布的 CLI crate 源码与当前发布版。
 
 `license: MIT` 字段覆盖本技能。已发布的 `gtars` crate 声明 MIT，
-而 GitHub 仓库目前在根目录显示 BSD-2-Clause；再分发前请核实
+而 GitHub 目前在根目录显示 BSD-2-Clause；再分发前请核实
 确切制品的许可证。
 
 ## 原生代码信任闸门与精确固定
