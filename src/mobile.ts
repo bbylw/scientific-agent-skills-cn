@@ -40,9 +40,7 @@ export function setupBackTop(): void {
   window.addEventListener("scroll", onScroll, { passive: true });
 }
 
-/* ---------- 阅读辅助：进度条、字号、图片放大 ---------- */
-const READ_KEY = "read-scale";
-const READ_STEPS = [0.92, 1, 1.13, 1.28];
+/* ---------- 阅读辅助：进度条、图片放大 ---------- */
 
 export function setupReadProgress(): void {
   if (document.querySelector(".read-progress")) return;
@@ -68,34 +66,6 @@ export function setupReadProgress(): void {
     { passive: true },
   );
   update();
-}
-
-export function setupReadTools(): void {
-  const host = document.querySelector<HTMLElement>("[data-read-tools]");
-  if (!host) return;
-  let scale = 1;
-  try {
-    const saved = Number(localStorage.getItem(READ_KEY));
-    if (READ_STEPS.includes(saved)) scale = saved;
-  } catch {
-    /* 忽略 */
-  }
-  const apply = (v: number): void => {
-    scale = v;
-    document.documentElement.style.setProperty("--read-scale", String(v));
-    host.querySelectorAll<HTMLButtonElement>("[data-read-size]").forEach((b) => {
-      b.setAttribute("aria-pressed", String(Number(b.dataset["readSize"]) === v));
-    });
-    try {
-      localStorage.setItem(READ_KEY, String(v));
-    } catch {
-      /* 忽略 */
-    }
-  };
-  host.querySelectorAll<HTMLButtonElement>("[data-read-size]").forEach((b) => {
-    b.addEventListener("click", () => apply(Number(b.dataset["readSize"]) || 1));
-  });
-  apply(scale);
 }
 
 export function setupImageZoom(): void {
@@ -143,6 +113,5 @@ export function setupSharedChrome(): void {
   setupMobileNav();
   setupBackTop();
   setupReadProgress();
-  setupReadTools();
   setupImageZoom();
 }

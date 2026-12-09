@@ -340,40 +340,6 @@ input:focus-visible {
   transform-origin: 0 50%;
   transform: scaleX(0);
 }
-.read-tools {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.read-btn {
-  min-width: 34px;
-  height: 34px;
-  padding: 0 9px;
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: #d6d6e0;
-  font-size: 13px;
-  font-family: var(--font-mono);
-  cursor: pointer;
-  transition:
-    border-color 0.15s,
-    color 0.15s;
-}
-.read-btn:hover {
-  border-color: rgba(108, 99, 255, 0.6);
-  color: #fff;
-}
-.read-btn[aria-pressed="true"] {
-  background: rgba(108, 99, 255, 0.18);
-  border-color: rgba(108, 99, 255, 0.5);
-  color: #c3bcff;
-}
-.read-size-label {
-  font-size: 12px;
-  color: #9a9aa7;
-  margin-right: 2px;
-}
 /* 正文图片可点开大图 */
 .doc-hero img,
 .prose img {

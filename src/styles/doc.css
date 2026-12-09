@@ -284,7 +284,7 @@
   align-items: center;
   gap: 8px;
   font-size: 12.5px;
-  color: #6f6f7b;
+  color: #a6a6b4;
   margin-bottom: 18px;
   flex-wrap: wrap;
 }
@@ -326,8 +326,8 @@
   margin: 0 0 14px;
 }
 .doc-summary {
-  font-size: 16.5px;
-  line-height: 1.9;
+  font-size: 1.0625rem;
+  line-height: 1.95;
   color: #b5b5c1;
   max-width: 74ch;
   margin: 0 0 22px;
@@ -368,7 +368,7 @@
 }
 .prose-caption {
   font-size: 12.5px;
-  color: #6f6f7b;
+  color: #a6a6b4;
   margin: 6px 0 18px;
   text-align: center;
 }
@@ -376,11 +376,13 @@
 /* ---------- 正文排版 ---------- */
 .prose {
   overflow-wrap: anywhere;
-  font-size: calc(16.5px * var(--read-scale, 1));
-  line-height: 1.92;
+  font-size: 1.0625rem;
+  line-height: 2;
+  text-align: justify;
+  text-justify: inter-ideograph;
   letter-spacing: 0.015em;
   color: #c9c9d4;
-  max-width: 48em;
+  max-width: 42em;
 }
 .prose > *:first-child {
   margin-top: 0;
@@ -402,16 +404,16 @@
   margin: 0 0 20px;
 }
 .prose h2 {
-  font-size: 1.55rem;
+  font-size: 1.6rem;
   font-weight: 650;
-  margin: 46px 0 16px;
-  padding-top: 22px;
+  margin: 2.4em 0 0.9em;
+  padding-top: 1.2em;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 .prose h3 {
-  font-size: 1.22rem;
+  font-size: 1.28rem;
   font-weight: 600;
-  margin: 32px 0 12px;
+  margin: 1.9em 0 0.7em;
 }
 .prose h4 {
   font-size: 1rem;
@@ -420,7 +422,7 @@
   color: #dcdce4;
 }
 .prose p {
-  margin: 0 0 1.25em;
+  margin: 0 0 1.5em;
 }
 .prose strong {
   color: #ecedf2;
@@ -447,7 +449,7 @@
   padding-left: 1.35em;
 }
 .prose li {
-  margin: 0.55em 0;
+  margin: 0.7em 0;
 }
 .prose li::marker {
   color: #6c63ff;
@@ -506,7 +508,7 @@
 .heading-anchor {
   position: absolute;
   left: -0.85em;
-  color: #4c4c58 !important;
+  color: #8e8e9b !important;
   border: 0 !important;
   opacity: 0;
   font-weight: 400;
@@ -823,7 +825,7 @@ details.ref-group .ref-body {
 .skill-card .slug {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: #4e4e59;
+  color: #8e8e9b;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
