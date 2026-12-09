@@ -1,0 +1,16 @@
+# 上游内容原样保留，不参与本地格式化（避免破坏与上游的 diff）
+skills/
+docs/*.md
+docs/skill-guides/
+docs/images/
+
+# 生成物
+dist/
+public/refs/
+public/images/
+skills/*/index.html
+docs/*/index.html
+
+# 依赖与元数据
+node_modules/
+pnpm-lock.yaml

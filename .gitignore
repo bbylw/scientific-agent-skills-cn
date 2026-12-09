@@ -1,0 +1,38 @@
+# OS
+.DS_Store
+
+# Python
+.venv/
+.python-version
+__pycache__/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Project
+temp/
+research/
+
+# Local agent tooling
+.claude/
+.agents/
+
+skills-lock.json
+
+uv.lock
+
+# Node / 构建产物
+node_modules/
+dist/
+.vite/
+*.local
+*.log
+
+# 构建期由 ssg.ts 生成的页面与数据
+skills/index.html
+skills/*/index.html
+docs/examples/index.html
+docs/security/index.html
+docs/sponsors/index.html
+public/refs/

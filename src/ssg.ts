@@ -1,0 +1,292 @@
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import type { Plugin } from "vite-plus";
+import { readCatalog, preferred, type Catalog } from "./lib/catalog";
+import { createHighlighterFor, createRenderer, scanLangs, type Renderer } from "./lib/markdown";
+import { BASE } from "./lib/site";
+import { renderSkillPage, renderOverviewPage, type SiteMeta } from "./lib/templates";
+
+const MD_EXT = /\.md$/;
+
+function read(file: string): string {
+  return fs.readFileSync(file, "utf8");
+}
+
+function listRefs(dir: string): { name: string; file: string; size: number }[] {
+  const refDir = path.join(dir, "references");
+  if (!fs.existsSync(refDir)) return [];
+  return fs
+    .readdirSync(refDir)
+    .filter((f) => MD_EXT.test(f))
+    .sort()
+    .map((f) => {
+      const p = path.join(refDir, f);
+      const zh = p.replace(MD_EXT, ".zh.md");
+      const target = fs.existsSync(zh) ? zh : p;
+      return { name: f, file: target, size: fs.statSync(p).size };
+    });
+}
+
+/** 递归收集技能目录下的 md 文件（用于识别语言） */
+function collectSkillTexts(skillDir: string): string[] {
+  const out: string[] = [];
+  const walk = (dir: string) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (MD_EXT.test(e.name)) out.push(read(p));
+    }
+  };
+  walk(skillDir);
+  return out;
+}
+
+export interface GenerateResult {
+  input: Record<string, string>;
+  pages: string[];
+  total: number;
+}
+
+export async function generateSite(root: string): Promise<GenerateResult> {
+  const catalog: Catalog = readCatalog(root);
+  const skillsRoot = path.join(root, "skills");
+  const guidesRoot = path.join(root, "docs", "skill-guides");
+
+  // ---------- 1. 收集文本，确定需要的语言 ----------
+  const allTexts: string[] = [];
+  for (const e of catalog.skills) {
+    const dir = path.join(skillsRoot, e.slug);
+    if (!fs.existsSync(dir)) continue;
+    allTexts.push(...collectSkillTexts(dir));
+    const guide = path.join(guidesRoot, `${e.slug}.md`);
+    if (fs.existsSync(guide)) allTexts.push(read(guide));
+  }
+  const extraDocs = ["examples.md", "security-report.md", "open-source-sponsors.md"]
+    .map((f) => path.join(root, "docs", f))
+    .filter((f) => fs.existsSync(f));
+  for (const f of extraDocs) allTexts.push(read(f));
+
+  // ---------- 2. 高亮器 ----------
+  const langs = scanLangs(allTexts);
+  const highlighter = await createHighlighterFor(langs);
+  const renderer: Renderer = createRenderer(highlighter);
+
+  const site: SiteMeta = {
+    title: "科学智能体技能",
+    description: "面向科学研究的 Agent Skills 中文站",
+    total: catalog.total,
+  };
+
+  const input: Record<string, string> = { main: path.join(root, "index.html") };
+  const pages: string[] = [];
+
+  // ---------- 3. 每个技能详情页 ----------
+  const refsOutDir = path.join(root, "public", "refs");
+  fs.mkdirSync(refsOutDir, { recursive: true });
+
+  catalog.skills.forEach((entry, i) => {
+    const dir = path.join(skillsRoot, entry.slug);
+    if (!fs.existsSync(dir)) return;
+    const skillPath = path.join(dir, "SKILL.md");
+    if (!fs.existsSync(skillPath)) return;
+
+    const skillPick = preferred(skillPath);
+    const skillRaw = matter(read(skillPick.file));
+    const skillBody = skillRaw.content.replace(/^#\s+.+\n/, "");
+    const skillDoc = renderer.render(skillBody);
+
+    const guidePath = path.join(guidesRoot, `${entry.slug}.md`);
+    let guideDoc = null as ReturnType<Renderer["render"]> | null;
+    let guideZh = false;
+    if (fs.existsSync(guidePath)) {
+      const gPick = preferred(guidePath);
+      guideZh = gPick.zh;
+      const gRaw = matter(read(gPick.file));
+      // 去掉开头的面包屑、H1，以及与页面 hero 重复的首张配图
+      const body = gRaw.content
+        .replace(/^\[[^\]]*\]\([^)]*\)[^\n]*\n+/, "")
+        .replace(/^#\s+.+\n+/, "")
+        .replace(/!\[[^\]]*\]\([^)]*images\/[^)]*\)\s*\n+/, "")
+        .replace(/^\*[^*\n]*(?:查看完整尺寸|View the full-size)[^*\n]*\*\s*\n+/m, "");
+      guideDoc = renderer.render(body);
+    }
+
+    // 元信息
+    const meta: Record<string, string> = {};
+    const fm = skillRaw.data as Record<string, unknown>;
+    if (fm.license) meta["license"] = String(fm.license);
+    const md = (fm.metadata ?? {}) as Record<string, unknown>;
+    if (md.version) meta["version"] = String(md.version);
+    if (md["last-reviewed"]) meta["last-reviewed"] = String(md["last-reviewed"]);
+
+    // 参考资料 → 懒加载 JSON
+    const refs = listRefs(dir);
+    if (refs.length) {
+      const payload: Record<string, string> = {};
+      for (const r of refs) {
+        const raw = matter(read(r.file));
+        payload[r.name] = renderer.render(raw.content).html;
+      }
+      fs.writeFileSync(
+        path.join(refsOutDir, `${entry.slug}.json`),
+        JSON.stringify(payload),
+        "utf8",
+      );
+    }
+
+    const html = renderSkillPage({
+      entry,
+      site,
+      guide: guideDoc,
+      skill: skillDoc,
+      guideZh,
+      skillZh: skillPick.zh,
+      meta,
+      refs,
+      prev: catalog.skills[i - 1]
+        ? { slug: catalog.skills[i - 1].slug, name: catalog.skills[i - 1].name }
+        : undefined,
+      next: catalog.skills[i + 1]
+        ? { slug: catalog.skills[i + 1].slug, name: catalog.skills[i + 1].name }
+        : undefined,
+      hasImage: fs.existsSync(path.join(root, "public", "images", `${entry.slug}.webp`)),
+    });
+
+    const outDir = path.join(dir);
+    fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
+    input[`skills/${entry.slug}/index`] = path.join(outDir, "index.html");
+    pages.push(`/skills/${entry.slug}/`);
+  });
+
+  // ---------- 4. 技能总览页 ----------
+  const overviewDir = path.join(skillsRoot);
+  fs.writeFileSync(
+    path.join(overviewDir, "index.html"),
+    renderOverviewPage({
+      site,
+      entries: catalog.skills,
+      sections: catalog.sections.map((s) => ({ title: s.title, count: s.count })),
+    }),
+    "utf8",
+  );
+  input["skills/index"] = path.join(overviewDir, "index.html");
+  pages.push("/skills/");
+
+  // ---------- 5. 文档页 ----------
+  const docPages: { dir: string; file: string; title: string; kicker: string }[] = [
+    { dir: "examples", file: "examples.md", title: "工作流示例", kicker: "Workflow Examples" },
+    { dir: "security", file: "security-report.md", title: "安全审计报告", kicker: "Security" },
+    { dir: "sponsors", file: "open-source-sponsors.md", title: "开源赞助方", kicker: "Sponsors" },
+  ];
+
+  for (const dp of docPages) {
+    const src = path.join(root, "docs", dp.file);
+    if (!fs.existsSync(src)) continue;
+    const pick = preferred(src);
+    const raw = matter(read(pick.file));
+    const body = raw.content.replace(/^#\s+.+\n/, "");
+    const rendered = renderer.render(body);
+    const outDir = path.join(root, "docs", dp.dir);
+    fs.mkdirSync(outDir, { recursive: true });
+    const outFile = path.join(outDir, "index.html");
+    fs.writeFileSync(
+      outFile,
+      renderDocPage({
+        title: dp.title,
+        kicker: dp.kicker,
+        html: rendered.html,
+        headings: rendered.headings,
+        total: catalog.total,
+        zh: pick.zh,
+      }),
+      "utf8",
+    );
+    input[`docs/${dp.dir}/index`] = outFile;
+    pages.push(`/docs/${dp.dir}/`);
+  }
+
+  return { input, pages, total: catalog.total };
+}
+
+/** 通用文档页（examples / security / sponsors） */
+function renderDocPage(o: {
+  title: string;
+  kicker: string;
+  html: string;
+  headings: { level: number; text: string; id: string }[];
+  total: number;
+  zh: boolean;
+}): string {
+  const toc = o.headings
+    .filter((h) => h.level === 2 || h.level === 3)
+    .slice(0, 80)
+    .map(
+      (h) =>
+        `<li class="lv${h.level}"><a href="#${h.id}" data-toc-link="${h.id}">${h.text.replace(/<[^>]+>/g, "")}</a></li>`,
+    )
+    .join("\n");
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${o.title} · 科学智能体技能</title>
+<link rel="stylesheet" href="/src/styles/app.css">
+<script type="module" src="/src/doc.ts"></script>
+</head>
+<body>
+<div class="noise"></div>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="${BASE}"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6.2L6.2 17.4A2.6 2.6 0 0 0 8.5 21.5h7a2.6 2.6 0 0 0 2.3-4.1L13.5 9.2V3"/><path d="M7.6 14.6h8.8"/></svg></span>Scientific Agent Skills</a>
+    <div class="spacer"></div>
+    <nav class="nav-links">
+      <a href="${BASE}skills/">全部技能 <span style="color:#5e5e6a">${o.total}</span></a>
+      <a href="${BASE}docs/examples/">工作流示例</a>
+      <a href="${BASE}docs/security/">安全审计</a>
+      <a href="https://github.com/K-Dense-AI/scientific-agent-skills" target="_blank" rel="noopener">上游仓库</a>
+    </nav>
+  </div>
+</header>
+<main class="doc-main">
+  <div class="doc-wrap">
+    ${toc ? `<aside class="toc"><div class="toc-title">本页目录</div><ol>${toc}</ol></aside>` : "<div></div>"}
+    <article>
+      <nav class="crumb"><a href="${BASE}">首页</a><span class="sep">/</span><span style="color:#c9c9d4">${o.title}</span></nav>
+      <header class="doc-head">
+        <span class="doc-kicker">${o.kicker}</span>
+        <h1 class="doc-title">${o.title}</h1>
+      </header>
+      <div class="prose">${o.html}</div>
+    </article>
+  </div>
+</main>
+</body>
+</html>`;
+}
+
+/** Vite 插件：构建/开发前生成静态页面 */
+export function ssgPlugin(): Plugin {
+  return {
+    name: "scientific-agent-skills-ssg",
+    enforce: "pre",
+    async config(_config, env) {
+      const root = process.cwd();
+      const start = Date.now();
+      const result = await generateSite(root);
+      const cost = ((Date.now() - start) / 1000).toFixed(1);
+      console.log(
+        `\n[ssg] ${result.pages.length} 个页面已生成（${result.total} 个技能，${cost}s）\n`,
+      );
+      return {
+        build: {
+          rollupOptions: { input: result.input },
+        },
+        define: {
+          __SSG_MODE__: JSON.stringify(env.command),
+        },
+      };
+    },
+  };
+}

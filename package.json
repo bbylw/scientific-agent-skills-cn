@@ -1,0 +1,36 @@
+{
+  "name": "scientific-agent-skills-cn",
+  "version": "2.72.0",
+  "private": true,
+  "description": "科学智能体技能集 · 中文站（K-Dense Scientific Agent Skills 汉化版）",
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "check": "vp check",
+    "typecheck": "tsc --noEmit",
+    "verify": "vp check && tsc --noEmit",
+    "fmt": "vp fmt",
+    "i18n:status": "node --experimental-strip-types scripts/i18n-status.ts",
+    "i18n:batches": "node --experimental-strip-types scripts/i18n-batches.ts"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "markdown-it-anchor": "^9.2.0",
+    "shiki": "^4.6.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.11",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite-plus": "^1.10.0"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "packageManager": "pnpm@12.28.0"
+}
