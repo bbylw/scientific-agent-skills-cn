@@ -18,7 +18,7 @@
   "dependencies": {
     "gray-matter": "^4.0.3",
     "markdown-it": "^15.0.3",
-    "markdown-it-anchor": "^9.2.0",
+    "markdown-it-anchor": "^10.1.0",
     "shiki": "^4.6.1"
   },
   "devDependencies": {
@@ -30,7 +30,7 @@
     "vite-plus": "^1.10.0"
   },
   "engines": {
-    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+    "node": ">=26.0.0"
   },
   "packageManager": "pnpm@12.28.0"
 }

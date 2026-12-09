@@ -309,7 +309,7 @@ Scientific Agent Skills 由 **50 多个出色的开源项目**支撑，这些项
 
 ## ⚙️ Prerequisites（前置条件）
 
-- **Python**：仓库工具需要 3.13+；单项技能的依赖可能支持更宽的 Python 版本范围
+- **Python**：仓库工具需要 3.14；单项技能的依赖可能支持更宽的 Python 版本范围
 - **uv**：Python 软件包管理器（安装技能依赖所必需）
 - **客户端**：任何支持 [Agent Skills](https://agentskills.io/) 标准的智能体（Cursor、Claude Code、Gemini CLI、Codex、Google Antigravity 等）
 - **系统**：macOS、Linux，或带 WSL2 的 Windows
