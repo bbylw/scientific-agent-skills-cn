@@ -5,7 +5,13 @@ import type { Plugin } from "vite-plus";
 import { readCatalog, preferred, type Catalog } from "./lib/catalog";
 import { createHighlighterFor, createRenderer, scanLangs, type Renderer } from "./lib/markdown";
 import { BASE, pageUrl } from "./lib/site";
-import { renderSkillPage, renderOverviewPage, siteHeader, type SiteMeta } from "./lib/templates";
+import {
+  renderSkillPage,
+  renderOverviewPage,
+  siteHeader,
+  readToolsHtml,
+  type SiteMeta,
+} from "./lib/templates";
 
 const MD_EXT = /\.md$/;
 
@@ -320,10 +326,14 @@ ${siteHeader({ active: activeKey, total: o.total })}
     <article>
       <nav class="crumb"><a href="${BASE}">首页</a><span class="sep">/</span><span style="color:#c9c9d4">${o.title}</span></nav>
       <header class="doc-head">
-        <span class="doc-kicker">${o.kicker}</span>
-        <h1 class="doc-title">${o.title}</h1>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+          <span class="doc-kicker" style="margin-bottom:0">${o.kicker}</span>
+          ${readToolsHtml()}
+        </div>
+        <h1 class="doc-title" style="margin-top:16px">${o.title}</h1>
       </header>
       <div class="prose">${o.html}</div>
+      <div class="doc-end-mark">— 全文完 —</div>
     </article>
   </div>
 </main>

@@ -14,6 +14,12 @@ export interface SiteMeta {
   total: number;
 }
 
+export function readToolsHtml(): string {
+  const btn = (v: number, label: string) =>
+    `<button class="read-btn" type="button" data-read-size="${v}" aria-pressed="false" aria-label="字号 ${label}">${label}</button>`;
+  return `<div class="read-tools" data-read-tools role="group" aria-label="阅读字号"><span class="read-size-label">字号</span>${btn(0.92, "小")}${btn(1, "标准")}${btn(1.13, "大")}${btn(1.28, "特大")}</div>`;
+}
+
 export function siteHeader(opts: { active?: string; total: number }): string {
   const a = opts.active ?? "";
   const link = (href: string, label: string, key: string, extra = "") =>
@@ -152,8 +158,11 @@ ${siteHeader({ active: "skills", total: site.total })}
         <span style="color:#c9c9d4">${esc(entry.name)}</span>
       </nav>
       <header class="doc-head">
-        <span class="doc-kicker">${esc(subsectionShort(entry.subsection))}</span>
-        <h1 class="doc-title">${esc(entry.name)}</h1>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+          <span class="doc-kicker" style="margin-bottom:0">${esc(subsectionShort(entry.subsection))}</span>
+          ${readToolsHtml()}
+        </div>
+        <h1 class="doc-title" style="margin-top:16px">${esc(entry.name)}</h1>
         <p class="doc-summary">${esc(entry.description)}</p>
         <div class="doc-meta">
           ${metaPills}
@@ -178,6 +187,7 @@ ${siteHeader({ active: "skills", total: site.total })}
         <div class="prose">${skill.html}</div>
       </section>
       ${refsHtml}
+      <div class="doc-end-mark">— 全文完 —</div>
       ${pager}
       <div class="doc-foot">
         <span>来源：K-Dense Inc. · MIT 许可</span>
