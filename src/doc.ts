@@ -1,4 +1,5 @@
 /** 技能详情页交互：目录高亮、代码复制、参考资料懒加载 */
+import { setupSharedChrome } from "./mobile";
 
 /* ---------- 目录滚动高亮 ---------- */
 function setupToc(): void {
@@ -145,3 +146,4 @@ function setupRefs(): void {
 setupToc();
 setupCopy();
 setupRefs();
+setupSharedChrome();

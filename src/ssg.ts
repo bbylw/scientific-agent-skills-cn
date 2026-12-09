@@ -5,7 +5,7 @@ import type { Plugin } from "vite-plus";
 import { readCatalog, preferred, type Catalog } from "./lib/catalog";
 import { createHighlighterFor, createRenderer, scanLangs, type Renderer } from "./lib/markdown";
 import { BASE, pageUrl } from "./lib/site";
-import { renderSkillPage, renderOverviewPage, type SiteMeta } from "./lib/templates";
+import { renderSkillPage, renderOverviewPage, siteHeader, type SiteMeta } from "./lib/templates";
 
 const MD_EXT = /\.md$/;
 
@@ -249,6 +249,7 @@ function render404Page(total: number): string {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0c0f">
 <title>页面未找到 · 科学智能体技能</title>
 <meta name="description" content="您访问的页面不存在。可从全部 ${total} 个技能列表重新进入。">
 <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
@@ -256,6 +257,7 @@ function render404Page(total: number): string {
 </head>
 <body>
 <div class="noise"></div>
+${siteHeader({ active: "", total })}
 <main class="doc-main">
   <div class="doc-wrap">
     <article>
@@ -293,11 +295,15 @@ function renderDocPage(o: {
         `<li class="lv${h.level}"><a href="#${h.id}" data-toc-link="${h.id}">${h.text.replace(/<[^>]+>/g, "")}</a></li>`,
     )
     .join("\n");
+  const activeKey =
+    o.dirName === "examples" ? "examples" : o.dirName === "security" ? "security" : "";
+  const tocCount = o.headings.filter((h) => h.level === 2).length;
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0c0f">
 <title>${o.title} · 科学智能体技能</title>
 <meta name="description" content="${o.title} · 科学智能体技能中文站">
 <link rel="canonical" href="${pageUrl(`docs/${o.dirName ?? ""}/`)}">
@@ -307,21 +313,10 @@ function renderDocPage(o: {
 </head>
 <body>
 <div class="noise"></div>
-<header class="site-header">
-  <div class="inner">
-    <a class="brand" href="${BASE}"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6.2L6.2 17.4A2.6 2.6 0 0 0 8.5 21.5h7a2.6 2.6 0 0 0 2.3-4.1L13.5 9.2V3"/><path d="M7.6 14.6h8.8"/></svg></span>Scientific Agent Skills</a>
-    <div class="spacer"></div>
-    <nav class="nav-links">
-      <a href="${BASE}skills/">全部技能 <span style="color:#5e5e6a">${o.total}</span></a>
-      <a href="${BASE}docs/examples/">工作流示例</a>
-      <a href="${BASE}docs/security/">安全审计</a>
-      <a href="https://github.com/K-Dense-AI/scientific-agent-skills" target="_blank" rel="noopener">上游仓库</a>
-    </nav>
-  </div>
-</header>
+${siteHeader({ active: activeKey, total: o.total })}
 <main class="doc-main">
   <div class="doc-wrap">
-    ${toc ? `<aside class="toc"><div class="toc-title">本页目录</div><ol>${toc}</ol></aside>` : "<div></div>"}
+    ${toc ? `<aside class="toc"><details class="toc-details"><summary class="toc-summary">本页目录 <span class="toc-count">${tocCount} 节</span></summary><div class="toc-title">本页目录</div><ol>${toc}</ol></details></aside>` : "<div></div>"}
     <article>
       <nav class="crumb"><a href="${BASE}">首页</a><span class="sep">/</span><span style="color:#c9c9d4">${o.title}</span></nav>
       <header class="doc-head">

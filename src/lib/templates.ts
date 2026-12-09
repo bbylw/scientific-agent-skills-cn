@@ -18,15 +18,23 @@ export function siteHeader(opts: { active?: string; total: number }): string {
   const a = opts.active ?? "";
   const link = (href: string, label: string, key: string, extra = "") =>
     `<a href="${href.startsWith("/") ? BASE + href.slice(1) : href}"${a === key ? ' aria-current="page"' : ""}${extra}>${label}</a>`;
+  const navLinks = `
+      ${link("/skills/", `全部技能 <span class="nav-count">${opts.total}</span>`, "skills")}
+      ${link("/docs/examples/", "工作流示例", "examples")}
+      ${link("/docs/security/", "安全审计", "security")}
+      ${link("https://github.com/K-Dense-AI/scientific-agent-skills", "上游仓库", "upstream", ' target="_blank" rel="noopener"')}`;
   return `<header class="site-header">
   <div class="inner">
     <a class="brand" href="${BASE}"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6.2L6.2 17.4A2.6 2.6 0 0 0 8.5 21.5h7a2.6 2.6 0 0 0 2.3-4.1L13.5 9.2V3"/><path d="M7.6 14.6h8.8"/></svg></span>Scientific Agent Skills</a>
     <div class="spacer"></div>
-    <nav class="nav-links">
-      ${link("/skills/", `全部技能 <span style="color:#5e5e6a">${opts.total}</span>`, "skills")}
-      ${link("/docs/examples/", "工作流示例", "examples")}
-      ${link("/docs/security/", "安全审计", "security")}
-      ${link("https://github.com/K-Dense-AI/scientific-agent-skills", "上游仓库", "upstream", ' target="_blank" rel="noopener"')}
+    <nav class="nav-links">${navLinks}
+    </nav>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-menu" aria-expanded="false" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="site-menu">
+    <nav class="mobile-links">${navLinks}
     </nav>
   </div>
 </header>`;
@@ -42,7 +50,7 @@ function tocHtml(headings: Heading[]): string {
     )
     .join("\n");
   if (!items) return "";
-  return `<aside class="toc"><div class="toc-title">本页目录</div><ol>${items}</ol></aside>`;
+  return `<aside class="toc"><details class="toc-details"><summary class="toc-summary">本页目录 <span class="toc-count">${headings.filter((h) => h.level === 2).length} 节</span></summary><div class="toc-title">本页目录</div><ol>${items}</ol></details></aside>`;
 }
 
 export interface SkillPageContext {
@@ -117,6 +125,7 @@ export function renderSkillPage(ctx: SkillPageContext): string {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0c0f">
 <title>${esc(entry.name)} · 科学智能体技能</title>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="article">
@@ -215,6 +224,7 @@ export function renderOverviewPage(ctx: OverviewContext): string {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0c0f">
 <title>全部 ${entries.length} 个技能 · 科学智能体技能</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="科学智能体技能">
@@ -238,7 +248,7 @@ ${siteHeader({ active: "skills", total: site.total })}
     <div class="filter-inner">
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" placeholder="搜索技能名称、用途、关键词…" aria-label="搜索技能" data-search-input>
+        <input type="search" placeholder="搜索技能名称、关键词…" aria-label="搜索技能" data-search-input>
       </div>
       <div class="chips" data-chips>
     ${chips}

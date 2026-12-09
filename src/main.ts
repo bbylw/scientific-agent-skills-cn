@@ -1,4 +1,5 @@
 /** 首页交互：滚动显现、锚点平滑滚动、导航状态 */
+import { setupSharedChrome } from "./mobile";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -82,3 +83,4 @@ setupReveal();
 setupSmoothScroll();
 setupNavShadow();
 setupCountUp();
+setupSharedChrome();

@@ -6,9 +6,8 @@
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
-  height: 64px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   background: rgba(12, 12, 15, 0.82);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
@@ -17,6 +16,7 @@
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
+  min-height: 64px;
   padding: 0 24px;
   display: flex;
   align-items: center;
@@ -49,24 +49,85 @@
 .site-header .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 6px;
   font-size: 13.5px;
-  color: #8a8a96;
+  color: var(--muted-strong, #9a9aa7);
 }
 .site-header .nav-links a {
   color: inherit;
   text-decoration: none;
-  transition: color 0.2s;
+  padding: 7px 12px;
+  border-radius: 999px;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
 }
 .site-header .nav-links a:hover {
   color: #fff;
+  background: rgba(255, 255, 255, 0.05);
 }
 .site-header .nav-links a[aria-current="page"] {
   color: #fff;
+  background: rgba(108, 99, 255, 0.18);
+}
+.nav-count {
+  color: #6a6a76;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  margin-left: 2px;
+}
+/* ---------- 移动端导航 ---------- */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: #d6d6e0;
+  cursor: pointer;
+}
+.nav-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+.mobile-menu {
+  display: none;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-menu.open {
+  max-height: 320px;
+}
+.mobile-links {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px 16px;
+}
+.mobile-links a {
+  padding: 12px 12px;
+  border-radius: 10px;
+  color: #b9b9c4;
+  text-decoration: none;
+  font-size: 14.5px;
+}
+.mobile-links a:hover,
+.mobile-links a[aria-current="page"] {
+  color: #fff;
+  background: rgba(108, 99, 255, 0.14);
 }
 @media (max-width: 860px) {
   .site-header .nav-links {
     display: none;
+  }
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .mobile-menu {
+    display: block;
   }
 }
 
@@ -141,28 +202,73 @@
   font-size: 12.5px;
   color: #75757f;
 }
+.toc-summary {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  padding: 12px 4px;
+}
+.toc-summary::-webkit-details-marker {
+  display: none;
+}
+.toc-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #8a8a96;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
 @media (max-width: 1080px) {
   .toc {
     position: static;
     max-height: none;
-    margin-bottom: 28px;
-    padding: 16px 18px;
+    margin-bottom: 24px;
+    padding: 6px 16px;
     border: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: 14px;
     background: rgba(22, 22, 26, 0.6);
   }
+  .toc-summary {
+    display: flex;
+  }
+  .toc-details:not([open]) .toc-title,
+  .toc-details:not([open]) ol {
+    display: none;
+  }
+  .toc-title {
+    margin-top: 10px;
+  }
   .toc ol {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
+    flex-direction: column;
+    gap: 2px;
     border-left: 0;
+    margin-bottom: 12px;
   }
   .toc li a {
     border-left: 0;
-    padding: 4px 0;
+    padding: 9px 10px;
+    margin-left: 0;
+    border-radius: 8px;
+    font-size: 13.5px;
+  }
+  .toc li a.active {
+    border-left-color: transparent;
+    background: rgba(108, 99, 255, 0.14);
+  }
+  .toc li.lv3 a {
+    padding-left: 22px;
   }
   .toc li.lv3 {
-    display: none;
+    display: block;
   }
 }
 
@@ -253,6 +359,12 @@
   display: block;
   width: 100%;
   height: auto;
+}
+.prose-caption {
+  font-size: 12.5px;
+  color: #6f6f7b;
+  margin: 6px 0 18px;
+  text-align: center;
 }
 
 /* ---------- 正文排版 ---------- */
@@ -791,4 +903,61 @@ details.ref-group .ref-body {
 }
 .doc-foot a:hover {
   color: #fff;
+}
+
+/* ---------- 回到顶部（样式在 base.css，这里仅预留覆盖位） ---------- */
+
+/* ---------- 移动端：筛选栏与文档排版（必须位于文件末尾，才能覆盖上文同名规则） ---------- */
+@media (max-width: 700px) {
+  .filter-bar {
+    padding: 12px 16px;
+  }
+  .filter-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .search-box {
+    max-width: none;
+    flex: 1 1 auto;
+  }
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chip {
+    flex-shrink: 0;
+  }
+  .skill-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 16px 64px;
+  }
+  .doc-wrap {
+    padding: 22px 16px 64px;
+  }
+  .doc-title {
+    font-size: clamp(1.65rem, 7vw, 2.1rem);
+  }
+  .prose h2 {
+    font-size: 1.28rem;
+    margin-top: 38px;
+  }
+  .panel {
+    padding: 20px 18px;
+  }
+  .pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pager .next {
+    text-align: left;
+  }
+  .overview-head {
+    padding: 28px 16px 0;
+  }
 }

@@ -1,4 +1,5 @@
 /** 技能总览页：搜索 + 分类筛选 */
+import { setupSharedChrome } from "./mobile";
 
 const grid = document.querySelector<HTMLElement>("[data-grid]");
 const input = document.querySelector<HTMLInputElement>("[data-search-input]");
@@ -73,6 +74,8 @@ if (q && input) {
 }
 if (section) setSection(section);
 else setSection("");
+
+setupSharedChrome();
 
 // 快捷键：/ 聚焦搜索
 document.addEventListener("keydown", (e) => {

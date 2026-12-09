@@ -225,3 +225,104 @@ input:focus-visible {
 .site-nav.scrolled {
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
 }
+
+/* ---------- 首页导航链接（.nav-link）。类名必须落在 HTML 里，Tailwind 扫描才生成 ---------- */
+.nav-link {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- 移动端菜单（首页与文档页共用） ---------- */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d6d6e0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.nav-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+.mobile-menu {
+  display: none;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-menu.open {
+  max-height: 420px;
+}
+.mobile-links {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px 16px;
+}
+.mobile-links a {
+  padding: 12px;
+  border-radius: 10px;
+  color: #b9b9c4;
+  text-decoration: none;
+  font-size: 15px;
+}
+.mobile-links a:hover {
+  color: #fff;
+  background: rgba(108, 99, 255, 0.14);
+}
+@media (max-width: 767px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .mobile-menu {
+    display: block;
+  }
+}
+
+/* ---------- 回到顶部 ---------- */
+.back-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(108, 99, 255, 0.45);
+  background: rgba(18, 18, 24, 0.92);
+  color: #c3bcff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    border-color 0.2s;
+  backdrop-filter: blur(12px);
+}
+.back-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.back-top:hover {
+  border-color: rgba(108, 99, 255, 0.8);
+  color: #fff;
+}
