@@ -143,6 +143,19 @@ function setupRefs(): void {
   }
 }
 
+/* ---------- 目录折叠：桌面始终展开，窄屏默认收起 ---------- */
+function setupTocDisclosure(): void {
+  const boxes = Array.from(document.querySelectorAll<HTMLDetailsElement>("details.toc-details"));
+  if (!boxes.length || typeof window.matchMedia !== "function") return;
+  const narrow = window.matchMedia("(max-width: 1080px)");
+  const sync = (): void => {
+    for (const box of boxes) box.open = !narrow.matches;
+  };
+  sync();
+  narrow.addEventListener("change", sync);
+}
+
+setupTocDisclosure();
 setupToc();
 setupCopy();
 setupRefs();

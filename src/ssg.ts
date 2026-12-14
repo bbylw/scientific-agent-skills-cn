@@ -322,7 +322,7 @@ function renderDocPage(o: {
 ${siteHeader({ active: activeKey, total: o.total })}
 <main class="doc-main">
   <div class="doc-wrap">
-    ${toc ? `<aside class="toc"><details class="toc-details"><summary class="toc-summary">本页目录 <span class="toc-count">${tocCount} 节</span></summary><div class="toc-title">本页目录</div><ol>${toc}</ol></details></aside>` : "<div></div>"}
+    ${toc ? `<aside class="toc"><details class="toc-details" open><summary class="toc-summary">本页目录 <span class="toc-count">${tocCount} 节</span></summary><div class="toc-title">本页目录</div><ol>${toc}</ol></details></aside>` : "<div></div>"}
     <article>
       <nav class="crumb"><a href="${BASE}">首页</a><span class="sep">/</span><span style="color:#c9c9d4">${o.title}</span></nav>
       <header class="doc-head">

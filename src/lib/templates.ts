@@ -50,7 +50,7 @@ function tocHtml(headings: Heading[]): string {
     )
     .join("\n");
   if (!items) return "";
-  return `<aside class="toc"><details class="toc-details"><summary class="toc-summary">本页目录 <span class="toc-count">${headings.filter((h) => h.level === 2).length} 节</span></summary><div class="toc-title">本页目录</div><ol>${items}</ol></details></aside>`;
+  return `<aside class="toc"><details class="toc-details" open><summary class="toc-summary">本页目录 <span class="toc-count">${headings.filter((h) => h.level === 2).length} 节</span></summary><div class="toc-title">本页目录</div><ol>${items}</ol></details></aside>`;
 }
 
 export interface SkillPageContext {
