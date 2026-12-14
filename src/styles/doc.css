@@ -904,6 +904,7 @@ details.ref-group .ref-body {
 .index-table th,
 .index-table td {
   padding: 11px 14px;
+  overflow-wrap: anywhere;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   text-align: left;
   vertical-align: top;
@@ -975,7 +976,7 @@ details.ref-group .ref-body {
     padding: 22px 16px 64px;
   }
   .index-table td:first-child {
-    width: auto;
+    width: 40%;
   }
   .index-group > h2 {
     font-size: 1.35rem;

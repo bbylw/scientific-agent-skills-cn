@@ -237,7 +237,12 @@ export async function generateSite(root: string): Promise<GenerateResult> {
     `User-agent: *\nAllow: /\nSitemap: ${pageUrl("sitemap.xml")}\n`,
     "utf8",
   );
-  fs.writeFileSync(path.join(root, "public", "404.html"), render404Page(catalog.total), "utf8");
+  // 404 页面必须经过 Vite 处理，否则 CSS/JS 路径留在 /src 下，构建后无法访问。
+  const notFoundHtml = path.join(root, "404.html");
+  fs.writeFileSync(notFoundHtml, render404Page(catalog.total), "utf8");
+  input["404"] = notFoundHtml;
+  // 清掉旧版写在 public 下的副本，避免覆盖构建产物
+  fs.rmSync(path.join(root, "public", "404.html"), { force: true });
 
   return { input, pages, total: catalog.total };
 }
@@ -254,6 +259,7 @@ function render404Page(total: number): string {
 <meta name="description" content="您访问的页面不存在。可从全部 ${total} 个技能列表重新进入。">
 <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/src/styles/app.css">
+<script type="module" src="/src/doc.ts"></script>
 </head>
 <body>
 <div class="noise"></div>
