@@ -41,7 +41,7 @@ jobs:
       - name: Build
         run: pnpm build
         env:
-          # 项目站点部署在 <custom-domain>/scientific-agent-skills-cn/ 子路径下
+          # 项目站点部署在 GitHub Pages 的 /scientific-agent-skills-cn/ 子路径下
           BASE_PATH: /scientific-agent-skills-cn/
 
       - name: Configure Pages
